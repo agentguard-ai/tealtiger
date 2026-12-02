@@ -9,7 +9,7 @@
 export type ReversibilityClass =
   'read_only' | 'reversible' | 'externally_reversible' | 'irreversible';
 /**
- * Semantic contract version. This package supports major version 1 and emits 1.0.0.
+ * Semantic contract version. This package supports major version 1 and emits 1.1.0.
  */
 export type ContractVersion = string;
 

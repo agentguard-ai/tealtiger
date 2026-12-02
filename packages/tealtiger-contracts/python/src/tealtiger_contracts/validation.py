@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from .models import Action, Approval, Contract, Decision, ExecutionReceipt, TargetCapability
 
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.1.0"
 ContractName = Literal[
     "Action",
     "Decision",

@@ -44,14 +44,14 @@ const validateByContract: Record<ContractName, (value: unknown) => unknown> = {
 };
 
 test('vector corpus covers every contract with positive and negative cases', () => {
-  assert.equal(vectorDocument.contract_package_version, '1.0.0');
+  assert.equal(vectorDocument.contract_package_version, '1.1.0');
 
   for (const contract of Object.keys(validateByContract) as ContractName[]) {
     const vectors = vectorDocument.vectors.filter((vector) => vector.contract === contract);
     assert.ok(vectors.some((vector) => vector.expected === 'valid'), `${contract} needs a valid vector`);
     assert.ok(vectors.some((vector) => vector.expected === 'invalid'), `${contract} needs an invalid vector`);
     assert.ok(
-      vectors.some((vector) => vector.instance.contract_version !== '1.0.0'),
+      vectors.some((vector) => vector.instance.contract_version !== '1.1.0'),
       `${contract} needs a version-compatibility vector`,
     );
   }
