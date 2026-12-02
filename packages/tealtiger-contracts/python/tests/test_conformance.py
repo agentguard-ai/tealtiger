@@ -35,7 +35,7 @@ VALIDATORS: dict[str, Callable[[dict[str, Any]], Contract]] = {
 
 
 def test_vector_corpus_covers_every_contract() -> None:
-    assert VECTOR_DOCUMENT["contract_package_version"] == "1.0.0"
+    assert VECTOR_DOCUMENT["contract_package_version"] == "1.1.0"
 
     for contract in VALIDATORS:
         vectors = [
@@ -46,7 +46,7 @@ def test_vector_corpus_covers_every_contract() -> None:
         assert any(vector["expected"] == "valid" for vector in vectors)
         assert any(vector["expected"] == "invalid" for vector in vectors)
         assert any(
-            vector["instance"]["contract_version"] != "1.0.0"
+            vector["instance"]["contract_version"] != "1.1.0"
             for vector in vectors
         )
 

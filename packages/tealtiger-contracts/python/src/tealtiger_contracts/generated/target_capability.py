@@ -72,5 +72,5 @@ class TargetCapability(ContractModel):
         ..., pattern='^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$'
     )
     """
-    Semantic contract version. This package supports major version 1 and emits 1.0.0.
+    Semantic contract version. This package supports major version 1 and emits 1.1.0.
     """

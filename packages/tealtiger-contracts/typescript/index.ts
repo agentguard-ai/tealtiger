@@ -1,6 +1,6 @@
 export type { Action } from './generated/action';
 export type { Approval } from './generated/approval';
-export type { Decision } from './generated/decision';
+export type { Decision, RiskContribution } from './generated/decision';
 export type { ExecutionReceipt } from './generated/execution-receipt';
 export type { TargetCapability } from './generated/target-capability';
 

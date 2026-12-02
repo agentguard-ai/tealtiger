@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tealtiger.ai/schemas/contracts/1.0.0/target-capability.schema.json",
+  "$id": "https://tealtiger.ai/schemas/contracts/1.1.0/target-capability.schema.json",
   "title": "TargetCapability",
   "description": "A connector's explicit capability declaration. Unsupported policy mappings must be reported rather than silently approximated.",
   "type": "object",
@@ -63,7 +63,7 @@
     "contractVersion": {
       "type": "string",
       "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
-      "description": "Semantic contract version. This package supports major version 1 and emits 1.0.0."
+      "description": "Semantic contract version. This package supports major version 1 and emits 1.1.0."
     },
     "reversibilityClass": {
       "type": "string",
