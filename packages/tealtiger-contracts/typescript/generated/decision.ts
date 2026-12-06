@@ -9,7 +9,7 @@
 export type ReversibilityClass =
   'read_only' | 'reversible' | 'externally_reversible' | 'irreversible';
 /**
- * Semantic contract version. This package supports major version 1 and emits 1.0.0.
+ * Semantic contract version. This package supports major version 1 and emits 1.1.0.
  */
 export type ContractVersion = string;
 
@@ -61,5 +61,15 @@ export interface Decision {
    */
   evaluation_time_ms: number;
   contract_version: ContractVersion;
+  /**
+   * Policy score contributions. Empty on ALLOW decisions.
+   */
+  risk_breakdown?: RiskContribution[];
+  [k: string]: unknown;
+}
+export interface RiskContribution {
+  source: string;
+  score: number;
+  detail?: string;
   [k: string]: unknown;
 }

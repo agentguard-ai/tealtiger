@@ -1,6 +1,6 @@
 {
   "name": "@tealtiger/contracts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Versioned cross-language governance contracts for TealTiger",
   "license": "Apache-2.0",
   "type": "commonjs",

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tealtiger-contracts"
-version = "1.0.0"
+version = "1.1.0"
 description = "Versioned cross-language governance contracts for TealTiger"
 readme = { text = "TealTiger's generated Python models and validators for the shared governance contract package.", content-type = "text/markdown" }
 requires-python = ">=3.10"
@@ -39,3 +39,7 @@ warn_unused_configs = true
 [tool.ruff]
 target-version = "py310"
 line-length = 100
+
+[tool.datamodel-codegen]
+# Match the formatter used for the temporary output in generate_python.py --check.
+builtin-format-line-length = 88

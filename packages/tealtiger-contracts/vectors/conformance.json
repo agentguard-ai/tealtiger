@@ -1,6 +1,6 @@
 {
   "description": "Shared TealTiger governance contract conformance vectors. TypeScript and Python must produce the expected validity result and preserve valid instances exactly across a JSON round trip.",
-  "contract_package_version": "1.0.0",
+  "contract_package_version": "1.1.0",
   "vectors": [
     {
       "id": "action-minimal-valid",
@@ -578,6 +578,88 @@
         "policy_mapping_fidelity": "EXACT",
         "contract_version": "1.0.0"
       }
+    },
+    {
+      "id": "decision-breakdown-multi-policy-deny",
+      "contract": "Decision",
+      "expected": "valid",
+      "instance": {
+        "decision_id": "dec-001",
+        "action_id": "act-001",
+        "agent_id": "agent-research-01",
+        "action": "DENY",
+        "gate_level": "BLOCK",
+        "decision_source": "local_policy",
+        "policy_digest": "sha256:4ce1877f26d01bc9bc6b104203b0bb85298a83d687c6665352171cbf031f9863",
+        "reason_codes": [
+          "POLICY_VIOLATION"
+        ],
+        "risk_score": 100,
+        "reversibility_class": "reversible",
+        "evaluation_time_ms": 1.75,
+        "contract_version": "1.1.0",
+        "risk_breakdown": [
+          {
+            "source": "secrets:access_key",
+            "score": 100,
+            "detail": "Credential detected"
+          },
+          {
+            "source": "pii",
+            "score": 70
+          }
+        ]
+      }
+    },
+    {
+      "id": "decision-breakdown-allow",
+      "contract": "Decision",
+      "expected": "valid",
+      "instance": {
+        "decision_id": "dec-001",
+        "action_id": "act-001",
+        "agent_id": "agent-research-01",
+        "action": "ALLOW",
+        "gate_level": "AUTO",
+        "decision_source": "local_policy",
+        "policy_digest": "sha256:4ce1877f26d01bc9bc6b104203b0bb85298a83d687c6665352171cbf031f9863",
+        "reason_codes": [
+          "POLICY_COMPLIANT"
+        ],
+        "risk_score": 0,
+        "reversibility_class": "reversible",
+        "evaluation_time_ms": 1.75,
+        "contract_version": "1.1.0",
+        "risk_breakdown": []
+      }
+    },
+    {
+      "id": "decision-breakdown-score-out-of-range",
+      "contract": "Decision",
+      "expected": "invalid",
+      "instance": {
+        "decision_id": "dec-001",
+        "action_id": "act-001",
+        "agent_id": "agent-research-01",
+        "action": "DENY",
+        "gate_level": "BLOCK",
+        "decision_source": "local_policy",
+        "policy_digest": "sha256:4ce1877f26d01bc9bc6b104203b0bb85298a83d687c6665352171cbf031f9863",
+        "reason_codes": [
+          "POLICY_VIOLATION"
+        ],
+        "risk_score": 100,
+        "reversibility_class": "reversible",
+        "evaluation_time_ms": 1.75,
+        "contract_version": "1.1.0",
+        "risk_breakdown": [
+          {
+            "source": "policy",
+            "score": 101
+          }
+        ]
+      },
+      "expected_error_path": "/risk_breakdown/0/score"
     }
   ]
 }

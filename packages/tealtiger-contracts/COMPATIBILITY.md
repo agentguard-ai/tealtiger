@@ -5,7 +5,7 @@
 ## Version Handling
 
 - Version 1 validators accept well-formed `1.x.y` contract versions.
-- The current package emits `1.0.0`.
+- The current package emits `1.1.0`.
 - A different major version is rejected during parsing with an error at `contract_version`.
 - Compatible minor releases may add optional fields. Version 1 consumers must preserve unknown fields when validating and relaying an instance.
 - Optional means a property may be absent. It does not permit `null` unless the schema explicitly includes the null type.

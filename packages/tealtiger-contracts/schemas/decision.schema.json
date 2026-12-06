@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tealtiger.ai/schemas/contracts/1.0.0/decision.schema.json",
+  "$id": "https://tealtiger.ai/schemas/contracts/1.1.0/decision.schema.json",
   "title": "Decision",
   "description": "The deterministic governance result for an Action. Public outcome and internal gate level remain separate concepts.",
   "type": "object",
@@ -90,13 +90,20 @@
     },
     "contract_version": {
       "$ref": "#/$defs/contractVersion"
+    },
+    "risk_breakdown": {
+      "type": "array",
+      "description": "Policy score contributions. Empty on ALLOW decisions.",
+      "items": {
+        "$ref": "#/$defs/riskContribution"
+      }
     }
   },
   "$defs": {
     "contractVersion": {
       "type": "string",
       "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
-      "description": "Semantic contract version. This package supports major version 1 and emits 1.0.0."
+      "description": "Semantic contract version. This package supports major version 1 and emits 1.1.0."
     },
     "reversibilityClass": {
       "type": "string",
@@ -107,6 +114,29 @@
         "irreversible"
       ],
       "description": "Authoritative design-time reversibility class; risk may raise but never lower its gate floor."
+    },
+    "riskContribution": {
+      "type": "object",
+      "title": "RiskContribution",
+      "additionalProperties": true,
+      "required": [
+        "source",
+        "score"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
     }
   }
 }

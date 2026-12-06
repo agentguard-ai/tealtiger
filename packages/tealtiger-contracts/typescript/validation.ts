@@ -18,7 +18,7 @@ const executionReceiptSchema = require('../schemas/execution-receipt.schema.json
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const targetCapabilitySchema = require('../schemas/target-capability.schema.json') as AnySchema;
 
-export const CONTRACT_VERSION = '1.0.0' as const;
+export const CONTRACT_VERSION = '1.1.0' as const;
 
 export type ContractName =
   | 'Action'

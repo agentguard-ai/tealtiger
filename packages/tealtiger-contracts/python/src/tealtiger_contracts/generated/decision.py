@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from enum import Enum
 
-from pydantic import ConfigDict, Field, RootModel, StrictFloat, StrictStr
+from pydantic import ConfigDict, Field, RootModel, StrictFloat, StrictInt, StrictStr
 from tealtiger_contracts._base import ContractModel
 
 
@@ -43,6 +43,15 @@ class ReversibilityClass(Enum):
     reversible = 'reversible'
     externally_reversible = 'externally_reversible'
     irreversible = 'irreversible'
+
+
+class RiskContribution(ContractModel):
+    model_config = ConfigDict(
+        extra='allow',
+    )
+    source: StrictStr = Field(..., min_length=1)
+    score: StrictInt = Field(..., ge=0, le=100)
+    detail: StrictStr | None = None
 
 
 class Decision(ContractModel):
@@ -98,5 +107,9 @@ class Decision(ContractModel):
         ..., pattern='^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$'
     )
     """
-    Semantic contract version. This package supports major version 1 and emits 1.0.0.
+    Semantic contract version. This package supports major version 1 and emits 1.1.0.
+    """
+    risk_breakdown: list[RiskContribution] | None = None
+    """
+    Policy score contributions. Empty on ALLOW decisions.
     """
