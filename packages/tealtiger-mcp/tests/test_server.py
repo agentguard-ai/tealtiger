@@ -14,22 +14,7 @@ from mcp.server.fastmcp.exceptions import ToolError
 from tealtiger import get_provider_models
 from tealtiger_mcp import server as s
 
-EXPECTED_TOOLS = {
-    "check_budget",
-    "check_pii",
-    "check_injection",
-    "check_content",
-    "detect_secrets",
-    "evaluate_action",
-    "evaluate_guardrails",
-    "estimate_cost",
-    "compare_costs",
-    "list_supported_models",
-    "policy_status",
-    "redact_pii",
-    "redact_secrets",
-    "security_preflight",
-}
+from tool_contract import EXPECTED_TOOLS
 
 
 async def _call(name: str, args: dict) -> str:

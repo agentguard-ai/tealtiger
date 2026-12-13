@@ -220,6 +220,18 @@ jobs:
         working-directory: packages/tealtiger-mcp
         run: python -m pytest tests/ -q
 
+      # Exercise the installed entry point. The unit tests call FastMCP in process.
+      - name: Check the tealtiger-mcp stdio handshake
+        uses: lxingy3/mcp-statecheck@663688cfa57753d9f36c2224928b81e3394f2aa9 # v0.2.0
+        with:
+          arguments: >-
+            ["check", "--timeout", "20", "--output", "${{ runner.temp }}/tealtiger-mcp.json",
+             "--stdio", "--", "tealtiger-mcp"]
+
+      - name: Verify the tools advertised over stdio
+        working-directory: packages/tealtiger-mcp
+        run: python tests/tool_contract.py "$RUNNER_TEMP/tealtiger-mcp.json"
+
   # ---------------------------------------------------------------------------
   # Python package — lint + tests (tealtiger-croissant)
   # ---------------------------------------------------------------------------
