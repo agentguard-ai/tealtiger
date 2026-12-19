@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tealtiger-kyc-agent"
+version = "0.1.0"
+description = "Local Know Your Customer example with synthetic identity and sanctions data"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "tealtiger",
+    "fastapi==0.141.1",
+    "uvicorn==0.52.4",
+    "pytest==9.1.1",
+    "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+llm = ["haystack-ai>=2.21"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["service"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agents", "interfaces"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
